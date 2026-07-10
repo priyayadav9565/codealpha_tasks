@@ -1,30 +1,32 @@
-# AI Chatbot
+# Student Grade Tracker
 
-## 📌 Project Description
-The AI Chatbot is a Java console-based chatbot developed as part of the CodeAlpha Java Programming Internship. The chatbot interacts with users using predefined responses and demonstrates the basics of conversational applications in Java.
+## 📌 Description
+Student Grade Tracker is a Java console application developed as part of the CodeAlpha Java Programming Internship. It allows users to enter student marks, calculate the average score, identify the highest and lowest marks, and display a summary of the results.
 
 ## ✨ Features
-- Interactive user conversation
-- Predefined intelligent responses
-- Easy-to-use console interface
-- Handles common user queries
-- Simple and beginner-friendly implementation
+- Add marks for multiple students
+- Calculate average marks
+- Find highest and lowest marks
+- Display complete summary
+- Simple and user-friendly console interface
 
 ## 🛠️ Technologies Used
 - Java
 - Object-Oriented Programming (OOP)
 
 ## ▶️ How to Run
-1. Open the project in VS Code, IntelliJ IDEA, or Eclipse.
+1. Open the project in any Java IDE (VS Code, IntelliJ IDEA, Eclipse, etc.).
 2. Compile the Java file.
 3. Run the program.
-4. Start chatting by typing your messages in the console.
+4. Enter the required student marks when prompted.
 
 ## 📂 Project Structure
-AIChatbot.java
 
-## 👩‍💻 Author
-Priya Yadav
+StudentGradeTracker.java
+
+
+## 👨‍💻 Author
+*Priya Yadav*
 
 ## 🏢 Internship
 CodeAlpha Java Programming Internship
