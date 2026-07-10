@@ -1,28 +1,28 @@
-# Student Grade Tracker
+# Hotel Reservation System
 
 ## 📌 Description
-Student Grade Tracker is a Java console application developed as part of the CodeAlpha Java Programming Internship. It allows users to enter student marks, calculate the average score, identify the highest and lowest marks, and display a summary of the results.
+Hotel Reservation System is a Java console application developed during the CodeAlpha Java Programming Internship. It allows users to view available rooms, book rooms, cancel reservations, and manage hotel bookings efficiently.
 
 ## ✨ Features
-- Add marks for multiple students
-- Calculate average marks
-- Find highest and lowest marks
-- Display complete summary
-- Simple and user-friendly console interface
+- View available rooms
+- Book a room
+- Cancel reservation
+- Display booking details
+- Simple console-based interface
 
 ## 🛠️ Technologies Used
 - Java
 - Object-Oriented Programming (OOP)
 
 ## ▶️ How to Run
-1. Open the project in any Java IDE (VS Code, IntelliJ IDEA, Eclipse, etc.).
-2. Compile the Java file.
-3. Run the program.
-4. Enter the required student marks when prompted.
+1. Open the project in any Java IDE.
+2. Compile the Java source file.
+3. Run the application.
+4. Follow the on-screen menu.
 
 ## 📂 Project Structure
 
-StudentGradeTracker.java
+HotelReservationSystem.java
 
 
 ## 👨‍💻 Author

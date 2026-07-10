@@ -3,264 +3,191 @@ import java.util.*;
 public class Main {
 
     static Scanner sc = new Scanner(System.in);
-    static ArrayList<Student> students = new ArrayList<>();
 
-    static class Student {
+    static class Room {
+        int roomNo;
+        String type;
+        boolean booked;
+        String customer;
 
-        int id;
-        String name;
-        double marks;
-
-        Student(int id, String name, double marks) {
-            this.id = id;
-            this.name = name;
-            this.marks = marks;
-        }
-
-        String getGrade() {
-            if (marks >= 90)
-                return "A+";
-            else if (marks >= 80)
-                return "A";
-            else if (marks >= 70)
-                return "B";
-            else if (marks >= 60)
-                return "C";
-            else if (marks >= 50)
-                return "D";
-            else
-                return "F";
-        }
-
-        String getResult() {
-            return marks >= 40 ? "PASS" : "FAIL";
-        }
-
-        public String toString() {
-            return "\n---------------------------" +
-                   "\nID        : " + id +
-                   "\nName      : " + name +
-                   "\nMarks     : " + marks +
-                   "\nGrade     : " + getGrade() +
-                   "\nResult    : " + getResult() +
-                   "\n---------------------------";
+        Room(int roomNo, String type) {
+            this.roomNo = roomNo;
+            this.type = type;
+            this.booked = false;
+            this.customer = "";
         }
     }
 
-    static void addStudent() {
+    static ArrayList<Room> rooms = new ArrayList<>();
 
-        System.out.print("Enter ID: ");
-        int id = sc.nextInt();
+    public static void addRooms() {
+        rooms.add(new Room(101, "Single"));
+        rooms.add(new Room(102, "Single"));
+        rooms.add(new Room(201, "Double"));
+        rooms.add(new Room(202, "Double"));
+        rooms.add(new Room(301, "Deluxe"));
+    }
+
+    public static void menu() {
+        System.out.println("\n==============================");
+        System.out.println(" HOTEL RESERVATION SYSTEM ");
+        System.out.println("==============================");
+        System.out.println("1. View Rooms");
+        System.out.println("2. Book Room");
+        System.out.println("3. Cancel Booking");
+        System.out.println("4. View Bookings");
+        System.out.println("5. Exit");
+        System.out.print("Enter Choice : ");
+    }
+    public static void viewRooms() {
+
+        System.out.println("\n------ Available Rooms ------");
+
+        for (Room r : rooms) {
+
+            System.out.println("Room No : " + r.roomNo);
+
+            System.out.println("Room Type : " + r.type);
+
+            if (r.booked)
+                System.out.println("Status : Booked");
+            else
+                System.out.println("Status : Available");
+
+            System.out.println("--------------------------");
+        }
+
+    }
+
+    public static void bookRoom() {
+
+        System.out.print("Enter Room Number : ");
+
+        int no = sc.nextInt();
+
         sc.nextLine();
 
-        System.out.print("Enter Name: ");
-        String name = sc.nextLine();
+        for (Room r : rooms) {
 
-        System.out.print("Enter Marks: ");
-        double marks = sc.nextDouble();
+            if (r.roomNo == no) {
 
-        students.add(new Student(id, name, marks));
+                if (r.booked) {
 
-        System.out.println("\nStudent Added Successfully!");
-    }
+                    System.out.println("Room Already Booked!");
 
-    static void displayStudents() {
+                } else {
 
-        if (students.isEmpty()) {
-            System.out.println("No Students Found!");
-            return;
-        }
+                    System.out.print("Enter Customer Name : ");
 
-        for (Student s : students)
-            System.out.println(s);
-    }
+                    r.customer = sc.nextLine();
 
-    static void searchStudent() {
+                    r.booked = true;
 
-        System.out.print("Enter Student ID: ");
-        int id = sc.nextInt();
+                    System.out.println("Room Booked Successfully!");
 
-        for (Student s : students) {
-
-            if (s.id == id) {
-
-                System.out.println(s);
-                return;
-            }
-        }
-
-        System.out.println("Student Not Found!");
-    }
-
-    static void updateStudent() {
-
-        System.out.print("Enter Student ID: ");
-        int id = sc.nextInt();
-
-        for (Student s : students) {
-
-            if (s.id == id) {
-
-                System.out.print("Enter New Marks: ");
-                s.marks = sc.nextDouble();
-
-                System.out.println("Marks Updated Successfully!");
+                }
 
                 return;
+
             }
+
         }
 
-        System.out.println("Student Not Found!");
-    }    static void deleteStudent() {
+        System.out.println("Room Not Found!");
 
-        System.out.print("Enter Student ID: ");
-        int id = sc.nextInt();
+    }
 
-        for (int i = 0; i < students.size(); i++) {
+    public static void cancelBooking() {
 
-            if (students.get(i).id == id) {
+        System.out.print("Enter Room Number : ");
 
-                students.remove(i);
+        int no = sc.nextInt();
 
-                System.out.println("Student Deleted Successfully!");
+        for (Room r : rooms) {
+
+            if (r.roomNo == no) {
+
+                if (r.booked) {
+
+                    r.booked = false;
+
+                    r.customer = "";
+
+                    System.out.println("Booking Cancelled Successfully!");
+
+                } else {
+
+                    System.out.println("Room is not booked.");
+
+                }
 
                 return;
-            }
-        }
-
-        System.out.println("Student Not Found!");
-
-    }
-
-    static void highestMarks() {
-
-        if (students.isEmpty()) {
-
-            System.out.println("No Students Found!");
-
-            return;
-        }
-
-        Student top = students.get(0);
-
-        for (Student s : students) {
-
-            if (s.marks > top.marks) {
-
-                top = s;
 
             }
+
         }
 
-        System.out.println("\n===== TOPPER =====");
-
-        System.out.println(top);
+        System.out.println("Room Not Found!");
 
     }
+    public static void viewBookings() {
 
-    static void lowestMarks() {
+        System.out.println("\n------ Booked Rooms ------");
 
-        if (students.isEmpty()) {
+        boolean found = false;
 
-            System.out.println("No Students Found!");
+        for (Room r : rooms) {
 
-            return;
-        }
+            if (r.booked) {
 
-        Student low = students.get(0);
+                found = true;
 
-        for (Student s : students) {
-
-            if (s.marks < low.marks) {
-
-                low = s;
+                System.out.println("Room No : " + r.roomNo);
+                System.out.println("Room Type : " + r.type);
+                System.out.println("Customer : " + r.customer);
+                System.out.println("--------------------------");
 
             }
-        }
-
-        System.out.println("\n===== LOWEST MARKS =====");
-
-        System.out.println(low);
-
-    }
-
-    static void averageMarks() {
-
-        if (students.isEmpty()) {
-
-            System.out.println("No Students Found!");
-
-            return;
-        }
-
-        double total = 0;
-
-        for (Student s : students) {
-
-            total += s.marks;
 
         }
 
-        System.out.println("\nAverage Marks : " + (total / students.size()));
+        if (!found) {
+
+            System.out.println("No Bookings Found!");
+
+        }
 
     }
 
     public static void main(String[] args) {
 
+        addRooms();
+
         while (true) {
 
-            System.out.println("\n=================================");
-            System.out.println("   STUDENT GRADE TRACKER");
-            System.out.println("=================================");
-            System.out.println("1. Add Student");
-            System.out.println("2. Display Students");
-            System.out.println("3. Search Student");
-            System.out.println("4. Update Student");
-            System.out.println("5. Delete Student");
-            System.out.println("6. Highest Marks");
-            System.out.println("7. Lowest Marks");
-            System.out.println("8. Average Marks");
-            System.out.println("9. Exit");
-
-            System.out.print("\nEnter Choice : ");
+            menu();
 
             int choice = sc.nextInt();
 
             switch (choice) {
 
                 case 1:
-                    addStudent();
+                    viewRooms();
                     break;
 
                 case 2:
-                    displayStudents();
+                    bookRoom();
                     break;
 
                 case 3:
-                    searchStudent();
+                    cancelBooking();
                     break;
 
                 case 4:
-                    updateStudent();
+                    viewBookings();
                     break;
 
                 case 5:
-                    deleteStudent();
-                    break;
-
-                case 6:
-                    highestMarks();
-                    break;
-
-                case 7:
-                    lowestMarks();
-                    break;
-
-                case 8:
-                    averageMarks();
-                    break;
-
-                case 9:
                     System.out.println("Thank You!");
                     return;
 
@@ -272,4 +199,5 @@ public class Main {
         }
 
     }
+
 }
